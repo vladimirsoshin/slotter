@@ -198,7 +198,7 @@ func moveSlot(from string, to string) {
 	}
 	j := findSlot(to)
 	if j == -1 {
-		fmt.Println("Destination time slot already exists.")
+		fmt.Println("Destination time slot does not exist.")
 		return
 	}
 	if slots[j].Client != "" {
@@ -207,6 +207,5 @@ func moveSlot(from string, to string) {
 	}
 	slots[j].Client = slots[i].Client
 	slots[i].Client = ""
-	slots[i].Time = to
 	fmt.Printf("Moved time slot from %s to %s\n", from, to)
 }
