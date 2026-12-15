@@ -15,21 +15,26 @@ var slots []Slot
 func main() {
 	fmt.Println("Hello, what is your name?")
 	var name string
-	fmt.Scan(&name)
+	if _, err := fmt.Scan(&name); err != nil {
+		return
+	}
 	fmt.Println("Hi, " + name + "! I am Slotter, I will manage your schedule")
 	fmt.Println("Commands: add, book, cancel, move, list, free, exit")
 
 	for {
 		var cmd string
-		fmt.Scan(&cmd)
-		if cmd == "exit" {
-			fmt.Println("Goodbye!")
-			break
+		if _, err := fmt.Scan(&cmd); err != nil {
+			return
 		}
 		switch cmd {
+		case "exit":
+			fmt.Println("Goodbye!")
+			return
 		case "add":
 			var t string
-			fmt.Scan(&t)
+			if _, err := fmt.Scan(&t); err != nil {
+				return
+			}
 			addSlot(t)
 		case "list":
 			listSlots()
@@ -37,17 +42,21 @@ func main() {
 			freeSlots()
 		case "book":
 			var t, client string
-			fmt.Scan(&t)
-			fmt.Scan(&client)
+			if _, err := fmt.Scan(&t, &client); err != nil {
+				return
+			}
 			bookSlot(t, client)
 		case "cancel":
 			var t string
-			fmt.Scan(&t)
+			if _, err := fmt.Scan(&t); err != nil {
+				return
+			}
 			cancelSlot(t)
 		case "move":
 			var from, to string
-			fmt.Scan(&from)
-			fmt.Scan(&to)
+			if _, err := fmt.Scan(&from, &to); err != nil {
+				return
+			}
 			moveSlot(from, to)
 		default:
 			fmt.Println("Unknown command. Please try again.")
@@ -134,6 +143,7 @@ func listSlots() {
 		}
 	}
 }
+
 func bookSlot(t string, client string) {
 	if !validTime(t) {
 		return
